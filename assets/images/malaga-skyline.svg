@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skylineTitle">
+  <title id="skylineTitle">Stylised illustration of the Málaga skyline at sunset — cathedral tower, Alcazaba walls, palm trees and the sea</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B3335"/>
+      <stop offset="55%" stop-color="#14555A"/>
+      <stop offset="100%" stop-color="#E8A33D"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE7B8"/>
+      <stop offset="60%" stop-color="#E8A33D"/>
+      <stop offset="100%" stop-color="#E4574C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F3D3E"/>
+      <stop offset="100%" stop-color="#0B2A2C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="320" fill="url(#sky)"/>
+  <circle cx="620" cy="120" r="130" fill="url(#sun)"/>
+
+  <!-- sea -->
+  <rect x="0" y="250" width="800" height="70" fill="url(#sea)"/>
+  <g opacity="0.25" stroke="#EEF3F2" stroke-width="2" fill="none">
+    <path d="M0 258 Q 40 250 80 258 T 160 258 T 240 258 T 320 258 T 400 258 T 480 258 T 560 258 T 640 258 T 720 258 T 800 258"/>
+    <path d="M0 272 Q 40 264 80 272 T 160 272 T 240 272 T 320 272 T 400 272 T 480 272 T 560 272 T 640 272 T 720 272 T 800 272"/>
+  </g>
+
+  <!-- city silhouette -->
+  <g fill="#0B2A2C">
+    <!-- Alcazaba battlements -->
+    <path d="M40 255 V210 h14 v-16 h14 v16 h14 v-16 h14 v16 h14 v45z"/>
+    <rect x="40" y="255" width="70" height="6"/>
+    <!-- generic rooftops -->
+    <rect x="120" y="200" width="26" height="55"/>
+    <rect x="150" y="215" width="30" height="40"/>
+    <rect x="184" y="195" width="24" height="60"/>
+    <!-- Cathedral (La Manquita) -->
+    <rect x="230" y="150" width="20" height="105"/>
+    <polygon points="230,150 240,130 250,150"/>
+    <rect x="236" y="120" width="8" height="14"/>
+    <rect x="255" y="190" width="60" height="65"/>
+    <polygon points="255,190 285,165 315,190"/>
+    <rect x="320" y="160" width="18" height="95"/>
+    <polygon points="320,160 329,145 338,160"/>
+    <!-- Roman theatre / Gibralfaro hill -->
+    <path d="M360 255 V225 q40 -35 90 0 V255 z"/>
+    <rect x="440" y="215" width="16" height="18"/>
+    <rect x="436" y="205" width="24" height="12"/>
+    <!-- more rooftops toward the port -->
+    <rect x="470" y="205" width="26" height="50"/>
+    <rect x="500" y="220" width="34" height="35"/>
+    <rect x="538" y="200" width="22" height="55"/>
+    <rect x="565" y="215" width="30" height="40"/>
+  </g>
+
+  <!-- palm trees -->
+  <g fill="#0B2A2C">
+    <rect x="660" y="200" width="6" height="55"/>
+    <path d="M663 200 q-30 -18 -46 -6 q22 2 40 14 M663 200 q30 -18 46 -6 q-22 2 -40 14 M663 200 q-4 -30 -22 -40 q10 18 16 36 M663 200 q4 -30 22 -40 q-10 18 -16 36"/>
+    <rect x="710" y="212" width="5" height="43"/>
+    <path d="M712 212 q-24 -14 -37 -5 q18 2 32 11 M712 212 q24 -14 37 -5 q-18 2 -32 11"/>
+  </g>
+</svg>

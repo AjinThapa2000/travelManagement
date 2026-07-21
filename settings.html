@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Settings — Málaga & Barcelona Adventure</title>
+<meta name="theme-color" content="#0B3335" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/dark.css" />
+<link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="settings">
+
+<header class="app-header">
+  <a href="index.html" class="app-header__brand"><span class="sun-mark"></span> Málaga & Barcelona Adventure</a>
+  <nav class="primary-nav" id="primary-nav">
+    <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i> Timeline</a>
+    <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i> Map</a>
+    <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i> Budget</a>
+    <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i> Checklist</a>
+    <a href="photos.html" data-nav="photos"><i class="fa-solid fa-camera"></i> Photography</a>
+    <a href="videos.html" data-nav="videos"><i class="fa-solid fa-video"></i> Video Guide</a>
+    <a href="notes.html" data-nav="notes"><i class="fa-solid fa-note-sticky"></i> Notes</a>
+    <a href="settings.html" data-nav="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="app-header__actions">
+    <button class="icon-btn" id="install-btn" hidden title="Install app"><i class="fa-solid fa-arrow-down-to-line"></i></button>
+    <button class="icon-btn" id="locate-btn" title="Use my current location for directions"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main class="app-shell">
+  <div class="page-header">
+    <h1>Settings & travel info</h1>
+    <p>Appearance, backups, emergency numbers, key phrases and safety notes.</p>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>Appearance</h3>
+    <div class="settings-row">
+      <span>Dark mode</span>
+      <label class="switch">
+        <input type="checkbox" id="dark-mode-switch" />
+        <span class="track"></span>
+      </label>
+    </div>
+    <div class="settings-row">
+      <span>Install as app on your home screen</span>
+      <button class="btn btn--ghost btn--sm" id="settings-install-btn"><i class="fa-solid fa-arrow-down-to-line"></i> Install</button>
+    </div>
+    <div class="settings-row">
+      <span>Print the full itinerary</span>
+      <a class="btn btn--ghost btn--sm" href="itinerary.html" onclick="setTimeout(()=>window.print(),300)"><i class="fa-solid fa-print"></i> Print</a>
+    </div>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>Backup your data</h3>
+    <p>Everything (visited stops, budget, notes, packing) lives only on this device. Export a backup before you travel, or if you switch phones.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn--primary" id="export-backup"><i class="fa-solid fa-file-export"></i> Export trip data</button>
+      <label class="btn btn--ghost" style="cursor:pointer;">
+        <i class="fa-solid fa-file-import"></i> Import backup
+        <input type="file" id="import-backup" accept="application/json" hidden />
+      </label>
+      <button class="btn btn--ghost" id="clear-data"><i class="fa-solid fa-trash"></i> Reset all data</button>
+    </div>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>Currency converter</h3>
+    <p>Live rates need a paid API, so set today\u2019s rate manually before you travel and this stays usable offline for the rest of the trip.</p>
+    <div class="converter">
+      <div class="field">
+        <label for="conv-rate">1 EUR = ? (your currency)</label>
+        <input type="number" id="conv-rate" step="0.0001" placeholder="e.g. 0.86" />
+      </div>
+      <div class="field">
+        <label for="conv-amount">Amount in EUR</label>
+        <input type="number" id="conv-amount" step="0.01" placeholder="e.g. 25" />
+      </div>
+      <button class="btn btn--ghost" id="conv-calc">Convert</button>
+      <strong class="mono" id="conv-result" style="align-self:center;">—</strong>
+    </div>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>Emergency numbers</h3>
+    <div id="emergency-list"></div>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>Useful Spanish phrases</h3>
+    <table class="phrase-table" id="phrase-table"></table>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>Safety & weather packing tips</h3>
+    <ul>
+      <li>Late July in Málaga regularly hits high-30s°C — pace outdoor sightseeing for morning and early evening.</li>
+      <li>Carry water everywhere, especially for Caminito del Rey and Frigiliana, which both have long stretches with no shade.</li>
+      <li>Sunscreen, a hat and sunglasses aren\u2019t optional in this heat — reapply sunscreen every couple of hours.</li>
+      <li>Keep photocopies (or phone photos) of your passport and boarding passes separate from the originals.</li>
+      <li>Old Town streets are busy and phone snatching does happen in crowded tourist spots — keep bags zipped and in front of you.</li>
+      <li>Public buses and trains in Spain generally run on time — arrive a few minutes early rather than cutting it close.</li>
+      <li>La Rambla and the Barcelona Metro are well-known pickpocket hotspots — keep bags in front of you and phones out of back pockets.</li>
+      <li>Catalan is co-official in Barcelona, but Spanish is understood everywhere — the phrases below work in both cities.</li>
+    </ul>
+  </div>
+
+  <div class="settings-group glass">
+    <h3>About</h3>
+    <p>Málaga & Barcelona Adventure is a personal, offline-first trip companion. All data is stored locally in your browser via LocalStorage — nothing is sent to a server.</p>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i>Home</a>
+  <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i>Timeline</a>
+  <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i>Map</a>
+  <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i>Checklist</a>
+  <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i>Budget</a>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Dark mode switch mirrors the header toggle
+    const sw = document.getElementById('dark-mode-switch');
+    sw.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+    sw.addEventListener('change', () => {
+      const next = sw.checked ? 'dark' : 'light';
+      applyTheme(next);
+      Storage.set('theme', next);
+    });
+
+    document.getElementById('settings-install-btn').addEventListener('click', () => {
+      document.getElementById('install-btn')?.click();
+    });
+
+    // Backup export/import/reset
+    document.getElementById('export-backup').addEventListener('click', () => {
+      const bundle = Storage.exportAll();
+      downloadTextFile('malaga-adventure-backup.json', JSON.stringify(bundle, null, 2));
+      showToast('Backup exported');
+    });
+    document.getElementById('import-backup').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          Storage.importAll(JSON.parse(reader.result));
+          showToast('Backup restored — refresh other pages to see it', 'success');
+        } catch (err) {
+          showToast(err.message || 'Could not read that backup file', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById('clear-data').addEventListener('click', () => {
+      if (confirm('This clears every saved visit, note, expense and packing tick from this device. Continue?')) {
+        Storage.clearAll();
+        showToast('All data cleared');
+      }
+    });
+
+    // Currency converter
+    document.getElementById('conv-calc').addEventListener('click', () => {
+      const rate = parseFloat(document.getElementById('conv-rate').value);
+      const amount = parseFloat(document.getElementById('conv-amount').value);
+      const result = document.getElementById('conv-result');
+      if (!rate || !amount) { result.textContent = '—'; return; }
+      result.textContent = (amount * rate).toFixed(2);
+    });
+
+    // Emergency numbers
+    document.getElementById('emergency-list').innerHTML = EMERGENCY_NUMBERS.map(e => `
+      <div class="settings-row"><span>${e.label}</span><strong class="mono">${e.number}</strong></div>
+    `).join('');
+
+    // Phrases
+    document.getElementById('phrase-table').innerHTML = SPANISH_PHRASES.map(p => `
+      <tr><td>${p.es}</td><td>${p.en}</td></tr>
+    `).join('');
+  });
+
+  function downloadTextFile(filename, content) {
+    const blob = new Blob([content], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

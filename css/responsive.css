@@ -1,0 +1,49 @@
+/* =============================================================
+   responsive.css — breakpoints & layout adjustments
+   Mobile-first base lives in style.css; this file layers on
+   tablet/desktop refinements and the small-screen nav swap.
+   ============================================================= */
+
+/* ---- Mobile (<600px): hide desktop nav, show bottom nav + hamburger ---- */
+@media (max-width: 599px) {
+  .primary-nav { display: none; }
+  #menu-toggle { display: inline-flex; }
+  .bottom-nav { display: flex; }
+  .hero__title { font-size: 1.4rem; }
+  .detail-row { grid-template-columns: 18px 1fr; }
+  .detail-row__label::after { content: ':'; }
+  .detail-row__value { grid-column: 2; }
+}
+
+/* ---- Tablet and up (>=600px) ---- */
+@media (min-width: 600px) {
+  .app-shell { padding: 24px 24px 40px; }
+  .hero { padding: 36px 34px 30px; }
+  .hero__title { font-size: 2rem; }
+}
+
+/* ---- Desktop (>=900px): full top nav, bottom nav hidden ---- */
+@media (min-width: 900px) {
+  body { padding-bottom: 24px; }
+  .bottom-nav { display: none; }
+  .primary-nav { display: flex; }
+  #menu-toggle { display: none; }
+  .app-shell { padding: 28px 32px 48px; }
+  .hero__row { align-items: center; }
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+  .floating-btn { bottom: 28px; }
+}
+
+@media (min-width: 1200px) {
+  .card-grid { grid-template-columns: repeat(8, 1fr); }
+}
+
+/* ---- Mobile nav dropdown fallback (if hamburger ever shown alongside primary-nav) ---- */
+@media (max-width: 899px) {
+  .primary-nav.is-open {
+    display: flex; flex-direction: column;
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+    padding: 10px 16px; gap: 4px; box-shadow: var(--shadow-soft);
+  }
+}

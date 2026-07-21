@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Video Guide — Málaga & Barcelona Adventure</title>
+<meta name="theme-color" content="#0B3335" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/dark.css" />
+<link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="videos">
+
+<header class="app-header">
+  <a href="index.html" class="app-header__brand"><span class="sun-mark"></span> Málaga & Barcelona Adventure</a>
+  <nav class="primary-nav" id="primary-nav">
+    <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i> Timeline</a>
+    <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i> Map</a>
+    <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i> Budget</a>
+    <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i> Checklist</a>
+    <a href="photos.html" data-nav="photos"><i class="fa-solid fa-camera"></i> Photography</a>
+    <a href="videos.html" data-nav="videos"><i class="fa-solid fa-video"></i> Video Guide</a>
+    <a href="notes.html" data-nav="notes"><i class="fa-solid fa-note-sticky"></i> Notes</a>
+    <a href="settings.html" data-nav="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="app-header__actions">
+    <button class="icon-btn" id="install-btn" hidden title="Install app"><i class="fa-solid fa-arrow-down-to-line"></i></button>
+    <button class="icon-btn" id="locate-btn" title="Use my current location for directions"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main class="app-shell">
+  <div class="page-header">
+    <h1>Video guide</h1>
+    <p>A repeatable shot list for each day, plus per-stop video ideas pulled straight from your itinerary.</p>
+  </div>
+
+  <div class="city-tabs" id="city-tabs">
+    <button class="city-tab is-active" data-city="all"><i class="fa-solid fa-earth-europe"></i> Whole trip</button>
+    <button class="city-tab" data-city="malaga">🏛️ Málaga</button>
+    <button class="city-tab" data-city="barcelona">🏙️ Barcelona</button>
+  </div>
+
+  <div class="day-tabs" id="video-day-tabs">
+    <!-- Populated by the script below based on the selected city -->
+  </div>
+
+  <div class="info-card glass" style="padding:18px;">
+    <h3>Daily shot checklist</h3>
+    <div class="shotlist-grid" id="shotlist-grid"></div>
+  </div>
+
+  <div class="section-title"><h2>Video ideas by stop</h2></div>
+  <div id="video-ideas-list"></div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i>Home</a>
+  <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i>Timeline</a>
+  <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i>Map</a>
+  <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i>Checklist</a>
+  <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i>Budget</a>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let currentCity = cityFromUrl() || 'all';
+  let currentVideoDay = null; // set once day tabs are built
+
+  function getShotChecked(day) {
+    return new Set(Storage.get('shotlist_day_' + day, []));
+  }
+  function renderShotlist(day) {
+    const checked = getShotChecked(day);
+    const grid = document.getElementById('shotlist-grid');
+    grid.innerHTML = VIDEO_SHOTLIST.map(item => `
+      <label class="check-row">
+        <input type="checkbox" data-id="${item.id}" ${checked.has(item.id) ? 'checked' : ''} />
+        <span>${item.label}</span>
+      </label>
+    `).join('');
+    grid.querySelectorAll('input').forEach(box => {
+      box.addEventListener('change', () => {
+        toggleInSet('shotlist_day_' + day, box.dataset.id);
+      });
+    });
+  }
+
+  function renderVideoIdeas(day) {
+    const host = document.getElementById('video-ideas-list');
+    const stops = TRIP_STOPS.filter(s => s.day == day && s.videoIdea && s.videoIdea !== '—');
+    host.innerHTML = stops.map(s => `
+      <div class="photo-card glass">
+        <h3>${s.title}</h3>
+        <p>${s.time} · ${s.location}</p>
+        <p><i class="fa-solid fa-video"></i> ${s.videoIdea}</p>
+      </div>
+    `).join('') || '<p class="empty-state">No video ideas logged for this day.</p>';
+  }
+
+  function renderVideoDayTabs() {
+    const host = document.getElementById('video-day-tabs');
+    const days = currentCity === 'all' ? [1, 2, 3, 4, 5, 6, 7, 8] : CITIES[currentCity].days;
+    if (!currentVideoDay || !days.includes(currentVideoDay)) currentVideoDay = days[0];
+
+    host.innerHTML = days.map(d => `<button class="day-tab ${currentVideoDay === d ? 'is-active' : ''}" data-day="${d}">Day ${d}</button>`).join('');
+    host.querySelectorAll('.day-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        host.querySelectorAll('.day-tab').forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        currentVideoDay = Number(tab.dataset.day);
+        renderShotlist(currentVideoDay);
+        renderVideoIdeas(currentVideoDay);
+      });
+    });
+    renderShotlist(currentVideoDay);
+    renderVideoIdeas(currentVideoDay);
+  }
+
+  document.getElementById('city-tabs').querySelectorAll('.city-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#city-tabs .city-tab').forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      currentCity = tab.dataset.city;
+      currentVideoDay = null;
+      renderVideoDayTabs();
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#city-tabs .city-tab').forEach(t => t.classList.toggle('is-active', t.dataset.city === currentCity));
+    renderVideoDayTabs();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Málaga & Barcelona Adventure — Trip Dashboard</title>
+<meta name="description" content="Your personal Málaga & Barcelona travel companion — itinerary, map, budget and more." />
+<meta name="theme-color" content="#0B3335" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/dark.css" />
+<link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="home">
+
+<header class="app-header">
+  <a href="index.html" class="app-header__brand"><span class="sun-mark"></span> Málaga & Barcelona Adventure</a>
+  <nav class="primary-nav" id="primary-nav">
+    <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i> Timeline</a>
+    <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i> Map</a>
+    <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i> Budget</a>
+    <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i> Checklist</a>
+    <a href="photos.html" data-nav="photos"><i class="fa-solid fa-camera"></i> Photography</a>
+    <a href="videos.html" data-nav="videos"><i class="fa-solid fa-video"></i> Video Guide</a>
+    <a href="notes.html" data-nav="notes"><i class="fa-solid fa-note-sticky"></i> Notes</a>
+    <a href="settings.html" data-nav="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="app-header__actions">
+    <button class="icon-btn" id="install-btn" hidden title="Install app"><i class="fa-solid fa-arrow-down-to-line"></i></button>
+    <button class="icon-btn" id="locate-btn" title="Use my current location for directions"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main class="app-shell">
+
+  <section class="hero">
+    <span class="hero__eyebrow">25 July – 1 August · Málaga & Barcelona, Spain</span>
+    <h1 class="hero__title">Hola! Your Spain trip starts soon.</h1>
+    <p class="hero__sub">Málaga's Old Town, Caminito del Rey, Nerja and Frigiliana, then Gaudí, the Gothic Quarter and the beach in Barcelona — everything you need, on the ground, even offline.</p>
+
+    <div class="hero__row">
+      <div class="sundial">
+        <svg viewBox="0 0 120 120">
+          <circle class="track" cx="60" cy="60" r="52"></circle>
+          <circle class="progress" id="hero-ring" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="sundial__label">
+          <strong id="countdown-days">–</strong>
+          <span>days to go</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="stat-countdown" class="mono">—</strong><span>Countdown</span></div>
+        <div class="hero-stat"><strong id="stat-current-day" class="mono">—</strong><span>Current day</span></div>
+        <div class="hero-stat"><strong id="stat-sunset" class="mono">—</strong><span>Sunset in</span></div>
+        <div class="hero-stat"><strong id="stat-progress" class="mono">0%</strong><span>Places completed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-card glass city-banner" id="city-banner">
+    <div class="city-banner__status">
+      <span class="city-banner__dot"></span>
+      <span id="city-banner-text">Loading trip status…</span>
+    </div>
+    <div class="city-banner__switch">
+      <a class="btn btn--ghost btn--sm" href="itinerary.html?city=malaga">🏛️ View Málaga</a>
+      <a class="btn btn--ghost btn--sm" href="itinerary.html?city=barcelona">🏙️ View Barcelona</a>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <a class="nav-card" href="index.html" data-nav="home"><span class="nav-card__icon">🏠</span><span class="nav-card__label">Home</span><span class="nav-card__sub">Dashboard</span></a>
+    <a class="nav-card" href="itinerary.html"><span class="nav-card__icon">📅</span><span class="nav-card__label">Timeline</span><span class="nav-card__sub">Full itinerary</span></a>
+    <a class="nav-card" href="map.html"><span class="nav-card__icon">🗺️</span><span class="nav-card__label">Map</span><span class="nav-card__sub">Everything pinned</span></a>
+    <a class="nav-card" href="photos.html"><span class="nav-card__icon">📸</span><span class="nav-card__label">Photography</span><span class="nav-card__sub">Shot planning</span></a>
+    <a class="nav-card" href="videos.html"><span class="nav-card__icon">🎥</span><span class="nav-card__label">Video Guide</span><span class="nav-card__sub">Daily shot list</span></a>
+    <a class="nav-card" href="budget.html"><span class="nav-card__icon">💰</span><span class="nav-card__label">Budget</span><span class="nav-card__sub">Track spending</span></a>
+    <a class="nav-card" href="checklist.html"><span class="nav-card__icon">🎒</span><span class="nav-card__label">Checklist</span><span class="nav-card__sub">Packing list</span></a>
+    <a class="nav-card" href="notes.html"><span class="nav-card__icon">📝</span><span class="nav-card__label">Notes</span><span class="nav-card__sub">Trip journal</span></a>
+  </div>
+
+  <div class="section-title"><h2>Next up</h2><a href="itinerary.html">Full timeline →</a></div>
+  <div class="info-card glass" id="next-activity-card">
+    <div class="loader"><div class="loader__ring"></div></div>
+  </div>
+
+  <div class="section-title"><h2>Budget summary</h2><a href="budget.html">Manage budget →</a></div>
+  <div class="info-card glass">
+    <div class="info-card__row"><span>Total spent</span><strong class="mono" id="dash-budget-total">€0.00</strong></div>
+    <div class="info-card__row"><span>Budget cap</span><strong class="mono" id="dash-budget-cap">Not set</strong></div>
+    <div class="info-card__row"><span>Remaining</span><strong class="mono" id="dash-budget-remaining">—</strong></div>
+  </div>
+
+  <div class="section-title"><h2>Trip progress</h2><span class="mono" id="dash-progress-count">0/0</span></div>
+  <div class="progress-bar" style="margin-bottom: 22px;"><span data-progress-bar style="width:0%"></span></div>
+
+  <div class="section-title"><h2>Achievements</h2></div>
+  <div class="badges-grid" id="achievements-grid"></div>
+
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i>Home</a>
+  <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i>Timeline</a>
+  <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i>Map</a>
+  <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i>Checklist</a>
+  <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i>Budget</a>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/timeline.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Countdown to arrival
+    startCountdown(null, TRIP_INFO.arrival.date, {
+      onTick: (c) => {
+        document.getElementById('countdown-days').textContent = c.past ? '✓' : c.days;
+        document.getElementById('stat-countdown').textContent = c.past
+          ? 'You\u2019re in Málaga!'
+          : `${c.days}d ${c.hours}h ${c.minutes}m`;
+        const totalSpanDays = 14; // ring fills over the last two weeks before the trip
+        const pct = c.past ? 100 : Math.max(0, Math.min(100, 100 - (c.days / totalSpanDays) * 100));
+        const circumference = 2 * Math.PI * 52;
+        const ring = document.getElementById('hero-ring');
+        ring.style.strokeDasharray = circumference;
+        ring.style.strokeDashoffset = circumference * (1 - pct / 100);
+      }
+    });
+
+    // Sunset countdown
+    function tickSunset() {
+      const c = formatCountdown(nextSunset());
+      document.getElementById('stat-sunset').textContent = `${c.hours}h ${c.minutes}m`;
+    }
+    tickSunset();
+    setInterval(tickSunset, 30000);
+
+    // Current day label
+    const day = tripDayNumber();
+    const dayLabelEl = document.getElementById('stat-current-day');
+    if (day >= 1 && day <= 8) dayLabelEl.textContent = `Day ${day}`;
+    else if (day < 1) dayLabelEl.textContent = 'Not yet';
+    else dayLabelEl.textContent = 'Trip over';
+
+    // City banner — auto-detects Málaga vs Barcelona from today's date,
+    // with manual links to jump straight to either city's itinerary.
+    const cityBannerText = document.getElementById('city-banner-text');
+    const cityKey = currentCityKey();
+    if (day < 1) {
+      cityBannerText.textContent = `Trip starts in ${formatCountdown(TRIP_INFO.arrival.date).days} days — you'll start in Málaga.`;
+    } else if (cityKey === 'malaga') {
+      cityBannerText.textContent = day === 4
+        ? `Day ${day} — travel day: Málaga this morning, Barcelona tonight.`
+        : `Day ${day} of 8 — currently in Málaga.`;
+    } else if (cityKey === 'barcelona') {
+      cityBannerText.textContent = `Day ${day} of 8 — currently in Barcelona.`;
+    } else {
+      cityBannerText.textContent = 'Trip complete — hope it was a good one!';
+    }
+
+    // Next activity
+    const next = getNextActivity();
+    const card = document.getElementById('next-activity-card');
+    if (next) {
+      const meta = CATEGORY_META[next.category] || {};
+      card.innerHTML = `
+        <div class="info-card__row" style="border:none; padding-top:0;">
+          <div>
+            <span class="chip chip--${next.category}">${meta.icon || ''} ${meta.label || next.category}</span>
+            <h3 style="margin:4px 0 2px;">${next.title}</h3>
+            <p style="margin:0;">${next.time} · ${next.location}</p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="itinerary.html"><i class="fa-solid fa-arrow-right"></i></a>
+        </div>`;
+    }
+
+    // Progress + achievements
+    updateProgressSummary();
+    renderAchievements();
+    document.getElementById('dash-progress-count').textContent =
+      `${TRIP_STOPS.filter(s => getVisitedIds().has(s.id)).length}/${TRIP_STOPS.length}`;
+
+    // Budget summary
+    const expenses = Storage.get('expenses', []);
+    const cap = Storage.get('budget_cap', 0);
+    const total = expenses.reduce((s, e) => s + e.amount, 0);
+    document.getElementById('dash-budget-total').textContent = `€${total.toFixed(2)}`;
+    document.getElementById('dash-budget-cap').textContent = cap ? `€${cap.toFixed(2)}` : 'Not set';
+    document.getElementById('dash-budget-remaining').textContent = cap ? `€${(cap - total).toFixed(2)}` : '—';
+  });
+</script>
+</body>
+</html>

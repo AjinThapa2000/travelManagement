@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Timeline — Málaga & Barcelona Adventure</title>
+<meta name="theme-color" content="#0B3335" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/dark.css" />
+<link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="itinerary">
+
+<header class="app-header">
+  <a href="index.html" class="app-header__brand"><span class="sun-mark"></span> Málaga & Barcelona Adventure</a>
+  <nav class="primary-nav" id="primary-nav">
+    <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i> Timeline</a>
+    <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i> Map</a>
+    <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i> Budget</a>
+    <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i> Checklist</a>
+    <a href="photos.html" data-nav="photos"><i class="fa-solid fa-camera"></i> Photography</a>
+    <a href="videos.html" data-nav="videos"><i class="fa-solid fa-video"></i> Video Guide</a>
+    <a href="notes.html" data-nav="notes"><i class="fa-solid fa-note-sticky"></i> Notes</a>
+    <a href="settings.html" data-nav="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="app-header__actions">
+    <button class="icon-btn" id="install-btn" hidden title="Install app"><i class="fa-solid fa-arrow-down-to-line"></i></button>
+    <button class="icon-btn" id="locate-btn" title="Use my current location for directions"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main class="app-shell">
+  <div class="page-header">
+    <h1>Trip timeline</h1>
+    <p>Every stop, every transfer, every ticket price. Tap a stop to check in, star a favourite, or jot a note.</p>
+  </div>
+
+  <div class="info-card glass" style="display:flex; align-items:center; gap:16px; padding:14px 18px;">
+    <div style="flex:1;">
+      <div class="progress-bar"><span data-progress-bar style="width:0%"></span></div>
+    </div>
+    <strong class="mono" data-progress-count>0/0</strong>
+    <strong class="mono" data-progress-pct>0%</strong>
+  </div>
+
+  <div class="city-tabs" id="city-tabs">
+    <button class="city-tab is-active" data-city="all"><i class="fa-solid fa-earth-europe"></i> Whole trip</button>
+    <button class="city-tab" data-city="malaga">🏛️ Málaga</button>
+    <button class="city-tab" data-city="barcelona">🏙️ Barcelona</button>
+  </div>
+
+  <div class="day-tabs" id="day-tabs">
+    <!-- Populated by timeline.js based on the selected city -->
+  </div>
+
+  <ul class="timeline-list" id="timeline-list"></ul>
+
+  <div class="section-title"><h2>Food guide</h2></div>
+  <div id="food-guide"></div>
+</main>
+
+<button class="floating-btn" id="print-btn" title="Print itinerary"><i class="fa-solid fa-print"></i></button>
+
+<nav class="bottom-nav">
+  <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i>Home</a>
+  <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i>Timeline</a>
+  <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i>Map</a>
+  <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i>Checklist</a>
+  <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i>Budget</a>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/timeline.js"></script>
+<script>
+  document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('food-guide');
+    host.innerHTML = FOOD_GUIDE.map(f => `
+      <div class="food-card glass">
+        <div class="food-card__icon"><i class="fa-solid fa-utensils"></i></div>
+        <div>
+          <h3>${f.name}</h3>
+          <p>${f.priceRange} · ${f.hours}</p>
+          <p><strong>Try:</strong> ${f.dishes.join(', ')}</p>
+          <p><strong>Nearby:</strong> ${f.nearby.join(', ')}</p>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+</html>

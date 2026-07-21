@@ -1,0 +1,49 @@
+/* =============================================================
+   animations.css — keyframes & motion utilities
+   ============================================================= */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(232, 163, 61, .45); }
+  100% { box-shadow: 0 0 0 14px rgba(232, 163, 61, 0); }
+}
+
+.hero, .nav-card, .timeline-card, .badge, .info-card, .food-card, .photo-card, .note-card {
+  animation: fadeInUp .45s ease both;
+}
+
+.card-grid .nav-card:nth-child(1) { animation-delay: .02s; }
+.card-grid .nav-card:nth-child(2) { animation-delay: .06s; }
+.card-grid .nav-card:nth-child(3) { animation-delay: .10s; }
+.card-grid .nav-card:nth-child(4) { animation-delay: .14s; }
+.card-grid .nav-card:nth-child(5) { animation-delay: .18s; }
+.card-grid .nav-card:nth-child(6) { animation-delay: .22s; }
+.card-grid .nav-card:nth-child(7) { animation-delay: .26s; }
+.card-grid .nav-card:nth-child(8) { animation-delay: .30s; }
+
+.badge--unlocked .badge__icon { animation: popIn .4s ease both; }
+
+.floating-btn { animation: pulseRing 2.4s ease-out infinite; }
+
+.toast { will-change: opacity, transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-btn { animation: none; }
+  .hero, .nav-card, .timeline-card, .badge, .info-card, .food-card, .photo-card, .note-card { animation: none; }
+}

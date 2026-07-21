@@ -1,0 +1,32 @@
+{
+  "name": "Málaga & Barcelona Adventure — Trip Companion",
+  "short_name": "Spain Adventure",
+  "description": "Personal offline-first travel companion for a Málaga + Barcelona, Spain trip: itinerary, map, budget, checklist, photography guide and journal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A1D20",
+  "theme_color": "#0B3335",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

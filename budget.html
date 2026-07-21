@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Budget — Málaga & Barcelona Adventure</title>
+<meta name="theme-color" content="#0B3335" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/dark.css" />
+<link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="budget">
+
+<header class="app-header">
+  <a href="index.html" class="app-header__brand"><span class="sun-mark"></span> Málaga & Barcelona Adventure</a>
+  <nav class="primary-nav" id="primary-nav">
+    <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i> Timeline</a>
+    <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i> Map</a>
+    <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i> Budget</a>
+    <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i> Checklist</a>
+    <a href="photos.html" data-nav="photos"><i class="fa-solid fa-camera"></i> Photography</a>
+    <a href="videos.html" data-nav="videos"><i class="fa-solid fa-video"></i> Video Guide</a>
+    <a href="notes.html" data-nav="notes"><i class="fa-solid fa-note-sticky"></i> Notes</a>
+    <a href="settings.html" data-nav="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+  </nav>
+  <div class="app-header__actions">
+    <button class="icon-btn" id="install-btn" hidden title="Install app"><i class="fa-solid fa-arrow-down-to-line"></i></button>
+    <button class="icon-btn" id="locate-btn" title="Use my current location for directions"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn" id="menu-toggle" title="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main class="app-shell">
+  <div class="page-header">
+    <h1>Budget tracker</h1>
+    <p>Log every expense as it happens — everything stays on this device.</p>
+  </div>
+
+  <div class="budget-summary-grid">
+    <div class="budget-summary-card glass"><strong id="budget-total">€0.00</strong><span>Total spent</span></div>
+    <div class="budget-summary-card glass"><strong id="budget-cap-display">Not set</strong><span>Budget cap</span></div>
+    <div class="budget-summary-card glass"><strong id="budget-remaining">—</strong><span>Remaining</span></div>
+  </div>
+
+  <div class="info-card glass" style="padding:18px;">
+    <h3>Set a trip budget cap</h3>
+    <form id="budget-cap-form" class="form-row" style="align-items:end;">
+      <div class="field">
+        <label for="cap">Total budget (€)</label>
+        <input type="number" id="cap" name="cap" min="0" step="1" placeholder="e.g. 600" />
+      </div>
+      <button class="btn btn--ghost" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save cap</button>
+    </form>
+  </div>
+
+  <div class="info-card glass" style="padding:18px;">
+    <h3>Add an expense</h3>
+    <form id="expense-form">
+      <div class="form-row">
+        <div class="field">
+          <label for="label">Description</label>
+          <input type="text" id="label" name="label" placeholder="e.g. Taxi to Gibralfaro" required />
+        </div>
+        <div class="field">
+          <label for="amount">Amount (€)</label>
+          <input type="number" id="amount" name="amount" min="0" step="0.01" placeholder="0.00" required />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option>Accommodation</option>
+            <option selected>Food</option>
+            <option>Transport</option>
+            <option>Tickets</option>
+            <option>Shopping</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="day">Day</label>
+          <select id="day" name="day">
+            <option value="">—</option>
+            <option value="1">Day 1</option>
+            <option value="2">Day 2</option>
+            <option value="3">Day 3</option>
+            <option value="4">Day 4</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn--primary" type="submit"><i class="fa-solid fa-plus"></i> Add expense</button>
+    </form>
+  </div>
+
+  <div class="section-title"><h2>By category</h2></div>
+  <div class="info-card glass" id="budget-by-category"></div>
+
+  <div class="section-title"><h2>By day</h2></div>
+  <div id="budget-by-day" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px;"></div>
+
+  <div class="section-title"><h2>All expenses</h2></div>
+  <ul class="expense-list glass" id="expense-list" style="padding:6px 14px;"></ul>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i>Home</a>
+  <a href="itinerary.html" data-nav="itinerary"><i class="fa-solid fa-timeline"></i>Timeline</a>
+  <a href="map.html" data-nav="map"><i class="fa-solid fa-map-location-dot"></i>Map</a>
+  <a href="checklist.html" data-nav="checklist"><i class="fa-solid fa-list-check"></i>Checklist</a>
+  <a href="budget.html" data-nav="budget"><i class="fa-solid fa-wallet"></i>Budget</a>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script src="js/budget.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cap = Storage.get('budget_cap', 0);
+    if (cap) document.getElementById('cap').value = cap;
+  });
+</script>
+</body>
+</html>

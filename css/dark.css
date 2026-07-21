@@ -1,0 +1,28 @@
+/* =============================================================
+   dark.css — overrides that need more than a variable swap.
+   Most theming lives in :root / [data-theme="dark"] in style.css;
+   this file only holds the exceptions.
+   ============================================================= */
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(700px 300px at 90% -20%, rgba(240, 182, 92, .18), transparent),
+    linear-gradient(160deg, #071619, #0F3236 70%);
+}
+
+[data-theme="dark"] .toast { background: #DCEAE9; color: #0A1D20; }
+[data-theme="dark"] .toast--error { background: var(--color-danger); color: #fff; }
+[data-theme="dark"] .toast--success { background: var(--color-success); color: #fff; }
+
+/* Leaflet's default tiles are bright — dim them slightly so the map
+   doesn't blow out against a dark shell. Popups get themed too. */
+[data-theme="dark"] #trip-map .leaflet-tile { filter: brightness(0.82) contrast(1.05) saturate(0.9); }
+[data-theme="dark"] .leaflet-popup-content-wrapper,
+[data-theme="dark"] .leaflet-popup-tip {
+  background: var(--color-surface); color: var(--color-ink);
+}
+[data-theme="dark"] .leaflet-container a.leaflet-popup-close-button { color: var(--color-ink); }
+
+[data-theme="dark"] .switch .track::after { background: #0A1D20; }
+
+[data-theme="dark"] ::selection { background: var(--color-accent); color: #22160A; }
